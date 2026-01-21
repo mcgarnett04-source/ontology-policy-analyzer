@@ -16,11 +16,8 @@ pip install -r requirements.txt
 
 ## 2) Configure
 Edit `config.json`:
-- `ontology_path`: path to your .owl/.ttl/.rdf file, e.g., `data/owl/privacy.owl`
-- `manufacturer_class_iri`: IRI of your Manufacturer class
-- `policy_property_iri`: IRI of the data property that holds the privacy policy text
-- `law_annotation_predicates`: predicates your classes use to point at applicable laws (e.g., `...#appliesLaw`)
-- `law_matchers`: keywords used to map annotation values to the four laws (tweak for your ontology labels)
+- `similarity_method`:compare TF-IDF or BERT by typing `tfidf` or `bert`
+- `coverage_threshold`: configure threshold to compare compliancy
 
 ## 3) Run
 ```bash
@@ -28,8 +25,4 @@ python app.py
 ```
 Open http://127.0.0.1:5000 and search for a manufacturer (e.g., Apple, AXS, Billboard).
 
-### How laws are detected
-For each suggested class, the app scans the configured `law_annotation_predicates` and matches the object (URI or literal)
-against `law_matchers`. Adjust keywords to fit your annotations.
 
-> NOTE: This is a transparent baseline for your assignment—easy to read and explain. You can swap to TF‑IDF/embeddings later.
